@@ -433,6 +433,7 @@ $('text').addEventListener('input',touched);
 $('text').addEventListener('blur',leave);
 $('text').addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
 $('text').addEventListener('drop',e=>e.preventDefault());
+$('text').addEventListener('dragstart',e=>e.preventDefault()); // sinon l'appui long sur une sélection la déplace
 addEventListener('visibilitychange',()=>document.hidden&&flushNote());
 
 /* Faire un dossier */
