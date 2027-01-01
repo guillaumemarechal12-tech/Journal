@@ -20,10 +20,10 @@ jobs:
       - name: Retrouver la clé de signature
         id: cle
         env:
-          CLE: ${{ secrets.JOURNAL_CLE }}
+          CLE: ${{ secrets.NAME_CLE }}
         run: |
           if [ -z "$CLE" ]; then
-            echo "::warning::Secret JOURNAL_CLE absent : simple vérification, pas d'APK."
+            echo "::warning::Secret NAME_CLE absent : simple vérification, pas d'APK."
             exit 0
           fi
           printf '%s' "$CLE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/journal.jks"
