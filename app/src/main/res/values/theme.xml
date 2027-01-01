@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="anthracite">#26282B</color>
+    <color name="jaune">#FBF0B4</color>
+    <style name="Journal" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/anthracite</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/jaune</item>
+    </style>
+</resources>

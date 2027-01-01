@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "be.guillaume.journal"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "be.guillaume.journal"
+        minSdk 30
+        targetSdk 35
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName "1.${versionCode}"
+    }
+
+    // La même clé à chaque version, sinon Android refuse les mises à jour.
+    def cle = System.getenv("JOURNAL_CLE")
+    signingConfigs {
+        if (cle) {
+            release {
+                storeFile file(cle)
+                // La protection vient du secret GitHub qui contient la clé, pas de ce mot de passe.
+                storePassword "journal-app"
+                keyAlias "journal"
+                keyPassword "journal-app"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (cle) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
