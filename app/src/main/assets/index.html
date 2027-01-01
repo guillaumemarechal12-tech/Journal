@@ -463,7 +463,7 @@ function makeFolder(g){
   if(!e.nextSibling||e.nextSibling.nodeType===3&&!e.nextSibling.data&&!e.nextSibling.nextSibling)e.after(' ');
   const c=document.createRange();c.setStartAfter(e);c.collapse(true);
   const S=getSelection();S.removeAllRanges();S.addRange(c);last=null;
-  known.add(id);setMade(id);touched();flushNote();
+  known.add(id);setMade(id);touched();flushNote();drawMenu(here());drawRail();
   say('Dossier créé : '+name);navigator.vibrate?.(40);
 }
 document.addEventListener('selectionchange',()=>{
@@ -480,7 +480,7 @@ $('undo').onclick=()=>{
   if(!id||!alive(id)||items.get(id).note||kids(id).length)return;
   const e=$('text').querySelector(`[data-id="${id}"]`);
   if(e){e.replaceWith(e.textContent);$('text').normalize();touched();flushNote()}
-  known.delete(id);remove(id);
+  known.delete(id);remove(id);drawMenu(here());drawRail();
 };
 
 /* Appui de 3 secondes sur un mot */
