@@ -7,6 +7,7 @@ import android.graphics.Insets;
 import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -47,6 +48,29 @@ public final class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return true; // Journal n'ouvre aucune autre page.
+            }
+        });
+
+        // Suit le doigt même après la sélection automatique du mot, pour l'appui de 3 secondes.
+        float slop = 12 * getResources().getDisplayMetrics().density;
+        web.setOnTouchListener(new View.OnTouchListener() {
+            private float x;
+            private float y;
+            private boolean held;
+
+            @Override
+            @SuppressLint("ClickableViewAccessibility")
+            public boolean onTouch(View v, MotionEvent e) {
+                int action = e.getActionMasked();
+                if (action == MotionEvent.ACTION_DOWN) {
+                    x = e.getX();
+                    y = e.getY();
+                    held = true;
+                } else if (held && (action != MotionEvent.ACTION_MOVE || Math.hypot(e.getX() - x, e.getY() - y) > slop)) {
+                    held = false;
+                    web.evaluateJavascript("window.journalLache&&journalLache()", null);
+                }
+                return false;
             }
         });
 

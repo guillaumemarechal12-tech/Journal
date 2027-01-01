@@ -499,7 +499,9 @@ $('text').addEventListener('pointerdown',e=>{
   hold=setTimeout(()=>{stop();makeFolder(g)},3000);
 });
 addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-x0,e.clientY-y0)>12)stop()});
-for(const n of['pointerup','pointercancel'])addEventListener(n,stop);
+// Android annule le contact dès qu'il sélectionne le mot : c'est MainActivity qui dit quand le doigt se lève ou bouge.
+addEventListener('pointerup',stop);
+window.journalLache=stop;
 $('text').addEventListener('input',stop);
 
 /* Ouvrir un dossier */
